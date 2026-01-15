@@ -14,11 +14,12 @@ This folder contains all project management materials for planning, tracking, an
 
 | File | Purpose | Audience |
 |------|---------|----------|
+| `onboarding-software-development.md` | ⭐ Training guide for software development basics | New team members |
+| `jira-training.md` | ⭐ Complete Jira training from beginner to proficient | New team members |
 | `implementation-plan.md` | Overall development phases and sequence | PM, Tech Lead, Team |
 | `jira-setup-guide.md` | Complete guide to setting up Jira | PM, Scrum Master |
 | `jira-import-stories.csv` | CSV file with all stories for import | PM |
-| `sprint-planning.md` | Sprint 1 & 2 detailed plans | Entire team |
-| `definition-of-done.md` | Quality checklist for completed work | Entire team |
+| `STORY-POINTS-GUIDE.md` | Guide for estimating story complexity | Entire team |
 
 ### Scripts
 
@@ -30,17 +31,41 @@ This folder contains all project management materials for planning, tracking, an
 
 ## 🚀 Quick Start Guide
 
+### New to the Team? (Start Here! 👋)
+
+**Complete these in order:**
+
+1. **Day 1:** Read `onboarding-software-development.md`
+   - Understand software development lifecycle
+   - Learn Agile/Scrum framework
+   - Understand TDD approach
+
+2. **Day 1-2:** Read `jira-training.md`
+   - Learn Jira basics
+   - Practice navigating the board
+   - Complete hands-on exercises
+
+3. **Day 2:** Environment setup
+   - Follow setup guide in `/docs/developer/setup-guide.md`
+   - Get access to tools (Jira, GitHub, Slack)
+   - Clone repository and run locally
+
+4. **Day 3+:** Start contributing
+   - Shadow senior developer
+   - Claim your first story
+   - Attend daily standup
+
 ### New to the Project?
 
 1. **Read:** `implementation-plan.md` - Understand the development approach
 2. **Setup:** `jira-setup-guide.md` - Get Jira configured
-3. **Plan:** `sprint-planning.md` - See what we're building first
+3. **Plan:** Check current sprint in Jira board
 
 ### Starting Sprint 1?
 
-1. **Review:** Sprint 1 goals in `sprint-planning.md`
-2. **Check:** `definition-of-done.md` before claiming stories
-3. **Estimate:** Use story points in user-stories.md
+1. **Review:** Sprint 1 goals in Jira backlog
+2. **Check:** Definition of Done before claiming stories
+3. **Estimate:** Use `STORY-POINTS-GUIDE.md` for estimates
 
 ---
 

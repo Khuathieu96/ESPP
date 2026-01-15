@@ -218,14 +218,14 @@ Check that all stories are imported:
    - **End Date:** [Start date + 14 days]
 
 4. Drag these stories to Sprint 1:
-   - ESPP-6: Database schema design (5 pts)
-   - ESPP-7: User authentication system (8 pts)
-   - ESPP-8: Create course form (5 pts)
-   - ESPP-9: Save course to database (3 pts)
-   - ESPP-10: Course list view (2 pts)
-   - ESPP-11: Edit course (3 pts)
-   - ESPP-12: Delete course (2 pts)
-   - ESPP-13: Build conversation script (3 pts)
+   - ESPP-11: Database schema design (5 pts)
+   - ESPP-12: User authentication system (8 pts)
+   - ESPP-13: Create course form (5 pts)
+   - ESPP-14: Save course to database (3 pts)
+   - ESPP-15: Course list view (2 pts)
+   - ESPP-16: Edit course (3 pts)
+   - ESPP-17: Delete course (2 pts)
+   - ESPP-18: Build conversation script (3 pts)
    - **Total: 31 story points**
 
 #### Sprint 2: Student Flow (Weeks 3-4)
@@ -239,15 +239,15 @@ Check that all stories are imported:
    - **End Date:** [Start date + 14 days]
 
 3. Drag these stories to Sprint 2:
-   - ESPP-14: Create class form (3 pts)
-   - ESPP-15: Generate QR code (5 pts)
-   - ESPP-16: Class list view (2 pts)
-   - ESPP-17: Manage class students (5 pts)
-   - ESPP-18: Scan QR code (3 pts)
-   - ESPP-19: Load practice session (3 pts)
-   - ESPP-20: Display script content (2 pts)
-   - ESPP-21: Record audio (3 pts)
-   - ESPP-22: Speech-to-text (3 pts)
+   - ESPP-19: Create class form (3 pts)
+   - ESPP-20: Generate QR code (5 pts)
+   - ESPP-21: Class list view (2 pts)
+   - ESPP-22: Manage class students (5 pts)
+   - ESPP-23: Scan QR code (3 pts)
+   - ESPP-24: Load practice session (3 pts)
+   - ESPP-25: Display script content (2 pts)
+   - ESPP-26: Record audio (3 pts)
+   - ESPP-27: Speech-to-text (3 pts)
    - **Total: 29 story points**
 
 ---
