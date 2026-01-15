@@ -1,0 +1,662 @@
+# English Learning App - Project Documentation
+
+> **Project Name:** English Speaking Practice Platform  
+> **Version:** 1.0.0  
+> **Last Updated:** 2026-01-13  
+> **Target Users:** Vietnamese students learning English
+
+---
+
+## Table of Contents
+
+1. [Project Overview](#1-project-overview)
+2. [Requirements Summary](#2-requirements-summary)
+3. [User Roles & Permissions](#3-user-roles--permissions)
+4. [Data Model & Database Schema](#4-data-model--database-schema)
+5. [User Flows](#5-user-flows)
+6. [AI & Voice Services](#6-ai--voice-services)
+7. [Technology Stack](#7-technology-stack)
+8. [Project Structure](#8-project-structure)
+9. [Implementation Code](#9-implementation-code)
+10. [Vietnamese UI Text](#10-vietnamese-ui-text)
+11. [Storage & Cost Analysis](#11-storage--cost-analysis)
+12. [Development Phases](#12-development-phases)
+13. [API Endpoints](#13-api-endpoints)
+14. [Environment Setup](#14-environment-setup)
+
+---
+
+## 1. Project Overview
+
+### 1.1 Purpose
+
+Create a web application for English speaking practice that allows: 
+- Teachers to create courses, lessons, and homework with conversation scripts
+- Students to practice speaking English through AI-guided conversations
+- Teachers to review student voice recordings and provide feedback
+
+### 1.2 Core Features
+
+| Feature | Description |
+|---------|-------------|
+| **Course Management** | Teachers create courses with multiple lessons |
+| **Lesson Content** | Summary of offline class lectures |
+| **Homework System** | Conversation-based speaking exercises |
+| **AI Conversation** | Bot guides students through scripted dialogues |
+| **Voice Recording** | Capture and store student speaking attempts |
+| **QR/Link Sharing** | Easy access for students via QR codes or links |
+| **Submission Review** | Teachers can listen to student recordings |
+
+### 1.3 Key Decisions
+
+| Decision | Choice | Reason |
+|----------|--------|--------|
+| UI Language | Vietnamese 🇻🇳 | Target users are Vietnamese students |
+| Offline Mode | No | Online only for v1 |
+| Analytics | No | Not in v1 |
+| Notifications | No | Not in v1 |
+| Time Limits | No | Not in v1 |
+| Multiple Attempts | Yes | Last submission overwrites previous |
+| Student Accounts | No | Simple version - students submit with name only |
+
+---
+
+## 2. Requirements Summary
+
+### 2.1 Functional Requirements
+
+#### Teacher Features
+- [ ] Login/logout with role-based access
+- [ ] Create, edit, delete courses
+- [ ] Create, edit, delete lessons with content
+- [ ] Create homework with conversation tasks
+- [ ] Build conversation scripts (bot/student lines)
+- [ ] Create classes and assign courses
+- [ ] Unlock lessons for specific classes
+- [ ] Generate QR codes and shareable links
+- [ ] Review student submissions
+- [ ] Play back student voice recordings
+
+#### Student Features (No Login Required)
+- [ ] Access lessons via QR code or link
+- [ ] View lesson content (lecture summary)
+- [ ] Complete homework with voice input
+- [ ] Practice conversations with AI bot
+- [ ] Receive real-time feedback on pronunciation
+- [ ] Submit homework with name
+- [ ] Redo homework (overwrites previous submission)
+
+#### AI/Conversation Features
+- [ ] Text-to-speech for bot messages
+- [ ] Speech-to-text for student responses
+- [ ] Text matching to verify answers
+- [ ] 80% threshold for passing
+- [ ] 3 attempts before auto-skip
+- [ ] Hints and guidance in Vietnamese
+
+### 2.2 Non-Functional Requirements
+
+| Requirement | Specification |
+|-------------|---------------|
+| **Responsive Design** | Mobile, tablet, and desktop support |
+| **Browser Support** | Chrome, Edge, Safari (modern browsers) |
+| **Microphone Access** | Must handle permission requests gracefully |
+| **Performance** | Fast load times, smooth audio recording |
+| **Storage** | Efficient audio compression (~400KB per minute) |
+
+---
+
+## 3. User Roles & Permissions
+
+### 3.1 Role Hierarchy
+
+///
+
+### 3.2 Permission Matrix
+
+| Action | Administrator | Teacher | Teaching Assistant | Student |
+|--------|: -------------:|:-------:|:-----------------:|:-------:|
+| Manage all users | ✅ | ❌ | ❌ | ❌ |
+| View all courses | ✅ | ❌ | ❌ | ❌ |
+| Create/edit own courses | ✅ | ✅ | ❌ | ❌ |
+| Create/edit lessons | ✅ | ✅ | ❌ | ❌ |
+| Create/edit homework | ✅ | ✅ | ❌ | ❌ |
+| Create/manage classes | ✅ | ✅ | ❌ | ❌ |
+| Unlock lessons | ✅ | ✅ | ❌ | ❌ |
+| Generate QR/links | ✅ | ✅ | ✅ | ❌ |
+| View submissions | ✅ | ✅ | ✅ | ❌ |
+| Play voice recordings | ✅ | ✅ | ✅ | ❌ |
+| Access homework via link | ✅ | ✅ | ✅ | ✅ |
+| Submit homework | ❌ | ❌ | ❌ | ✅ |
+
+---
+
+## 4. Data Model & Database Schema
+
+### 4.1 Entity Relationship Diagram
+
+
+///
+
+
+
+### 4.2 MongoDB Schema Definitions
+
+#### User Model
+
+///
+
+
+5. User Flows
+5.1 Teacher Workflow
+Code
+┌─────────────────────────────────────────────────────────────────┐
+│                        TEACHER WORKFLOW                          │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                  │
+│  1. Login ──► 2. Create Course ──► 3. Add Lessons               │
+│                                          │                       │
+│                                          ▼                       │
+│                                    4. Create Homework            │
+│                                          │                       │
+│                                          ▼                       │
+│                                    5. Add Tasks with             │
+│                                       Conversation Scripts       │
+│                                          │                       │
+│                                          ▼                       │
+│  6. Create Class ◄───────────────────────┘                      │
+│        │                                                         │
+│        ▼                                                         │
+│  7. After offline class ──► 8. Unlock Lesson                    │
+│                                    │                             │
+│                                    ▼                             │
+│                             9. Share QR/Link                     │
+│                                    │                             │
+│                                    ▼                             │
+│                            10. Review Submissions                │
+│                                                                  │
+└─────────────────────────────────────────────────────────────────┘
+5.2 Student Workflow
+Code
+┌─────────────────────────────────────────────────────────────────┐
+│                        STUDENT WORKFLOW                          │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                  │
+│  1. Scan QR / Click Link                                        │
+│           │                                                      │
+│           ▼                                                      │
+│  2. View Lesson Content (Lecture Summary)                       │
+│           │                                                      │
+│           ▼                                                      │
+│  3. Start Homework ──► Grant Microphone Permission              │
+│           │                                                      │
+│           ▼                                                      │
+│  4. Task 1: Conversation with AI Bot                            │
+│           │                                                      │
+│           ├──► Bot speaks first (script line)                   │
+│           │                                                      │
+│           ├──► Student responds via voice                       │
+│           │         │                                            │
+│           │         ▼                                            │
+│           │    AI verifies answer                                │
+│           │         │                                            │
+│           │    ┌────┴────┐                                       │
+│           │    │         │                                       │
+│           │  ≥80%      <80%                                      │
+│           │    │         │                                       │
+│           │    ▼         ▼                                       │
+│           │  Next    Retry (max 3x)                             │
+│           │  Line        │                                       │
+│           │              ▼                                       │
+│           │         Skip to next                                 │
+│           │                                                      │
+│  5. Complete all tasks                                          │
+│           │                                                      │
+│           ▼                                                      │
+│  6. Enter Name ──► Submit All Voice Records                     │
+│                                                                  │
+└─────────────────────────────────────────────────────────────────┘
+5.3 AI Conversation Verification Flow
+Code
+┌─────────────────────────────────────────────────────────────────┐
+│              AI CONVERSATION VERIFICATION FLOW                   │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                  │
+│                    ┌──────────────┐                              │
+│                    │  Bot Speaks  │                              │
+│                    │ (Script Line)│                              │
+│                    └──────┬───────┘                              │
+│                           │                                      │
+│                           ▼                                      │
+│                    ┌──────────────┐                              │
+│                    │Student Speaks│                              │
+│                    │  (via mic)   │                              │
+│                    └──────┬───────┘                              │
+│                           │                                      │
+│                           ▼                                      │
+│              ┌────────────────────────┐                          │
+│              │  Speech-to-Text (STT)  │                          │
+│              │  Convert voice → text  │                          │
+│              └───────────┬────────────┘                          │
+│                          │                                       │
+│                          ▼                                       │
+│              ┌────────────────────────┐                          │
+│              │   Compare with Script  │                          │
+│              │   Calculate Match Rate │                          │
+│              └───────────┬────────────┘                          │
+│                          │                                       │
+│           ┌──────────────┼──────────────┐                        │
+│           │              │              │                        │
+│           ▼              ▼              ▼                        │
+│      ┌────────┐    ┌──────────┐   ┌──────────┐                  │
+│      │ ≥ 80%  │    │  < 80%   │   │ 3 fails  │                  │
+│      │  PASS  │    │  RETRY   │   │   SKIP   │                  │
+│      └───┬────┘    └────┬─────┘   └────┬─────┘                  │
+│          │              │              │                         │
+│          │              ▼              │                         │
+│          │    ┌─────────────────┐      │                         │
+│          │    │ Show hint/guide │      │                         │
+│          │    │ "Try saying..." │      │                         │
+│          │    └─────────────────┘      │                         │
+│          │                             │                         │
+│          └──────────────┬──────────────┘                         │
+│                         │                                        │
+│                         ▼                                        │
+│                  ┌─────────────┐                                 │
+│                  │ Next Line / │                                 │
+│                  │ Next Task   │                                 │
+│                  └─────────────┘                                 │
+│                                                                  │
+└─────────────────────────────────────────────────────────────────┘
+5.4 Student Homework Flow (Vietnamese UI)
+Code
+┌─────────────────────────────────────────────────────────────────┐
+│              STUDENT HOMEWORK FLOW (Vietnamese UI)               │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                  │
+│  ┌─────────────────────────────────────┐                        │
+│  │  📱 Quét mã QR / Nhấn vào link      │                        │
+│  └──────────────────┬──────────────────┘                        │
+│                     │                                            │
+│                     ▼                                            │
+│  ┌─────────────────────────────────────┐                        │
+│  │  📖 Xem nội dung bài học            │                        │
+│  │  (Tóm tắt bài giảng offline)        │                        │
+│  └──────────────────┬──────────────────┘                        │
+│                     │                                            │
+│                     ▼                                            │
+│  ┌─────────────────────────────────────┐                        │
+│  │  🎤 Cho phép microphone             │                        │
+│  │  "Cần quyền truy cập microphone"    │                        │
+│  └──────────────────┬──────────────────┘                        │
+│                     │                                            │
+│                     ▼                                            │
+│  ┌─────────────────────────────────────┐                        │
+│  │  🗣️ Bài tập 1 / 3                   │                        │
+│  │                                      │                        │
+│  │  Bot:  "Hello!  How are you today?"   │                        │
+│  │                                      │                        │
+│  │  ┌─────────────────────────────┐    │                        │
+│  │  │     🎙️ Nhấn để nói          │    │                        │
+│  │  └─────────────────────────────┘    │                        │
+│  │                                      │                        │
+│  │  Còn 3 lần thử                       │                        │
+│  └──────────────────┬──────────────────┘                        │
+│                     │                                            │
+│              ┌──────┴──────┐                                     │
+│              │             │                                     │
+│         ≥80% ▼        <80% ▼                                     │
+│     ┌───────────┐  ┌─────────────────┐                          │
+│     │ Tốt lắm!   │  │ Thử lại nhé!     │                          │
+│     │    🎉     │  │ Gợi ý:  "I'm..." │                          │
+│     └─────┬─────┘  └────────┬────────┘                          │
+│           │                 │                                    │
+│           │          (sau 3 lần)                                 │
+│           │                 │                                    │
+│           ▼                 ▼                                    │
+│  ┌─────────────────────────────────────┐                        │
+│  │  Câu tiếp theo / Bài tiếp theo      │                        │
+│  └──────────────────┬──────────────────┘                        │
+│                     │                                            │
+│              (hoàn thành tất cả)                                 │
+│                     │                                            │
+│                     ▼                                            │
+│  ┌─────────────────────────────────────┐                        │
+│  │  📝 Nhập tên của bạn                │                        │
+│  │  ┌─────────────────────────────┐    │                        │
+│  │  │ Nguyễn Văn A                │    │                        │
+│  │  └─────────────────────────────┘    │                        │
+│  │                                      │                        │
+│  │  ┌─────────────────────────────┐    │                        │
+│  │  │       Nộp bài tập           │    │                        │
+│  │  └─────────────────────────────┘    │                        │
+│  └──────────────────┬──────────────────┘                        │
+│                     │                                            │
+│                     ▼                                            │
+│  ┌─────────────────────────────────────┐                        │
+│  │  ✅ Nộp bài thành công!  🎉          │                        │
+│  └─────────────────────────────────────┘                        │
+│                                                                  │
+└─────────────────────────────────────────────────────────────────┘
+5.5 Complete Data Flow
+Code
+┌─────────────────────────────────────────────────────────────────┐
+│                    COMPLETE DATA FLOW                            │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                  │
+│  TEACHER SIDE                         STUDENT SIDE               │
+│  ────────────                         ────────────               │
+│                                                                  │
+│  ┌─────────────┐                                                 │
+│  │   Login     │                                                 │
+│  │ (NextAuth)  │                                                 │
+│  └──────┬──────┘                                                 │
+│         │                                                        │
+│         ▼                                                        │
+│  ┌─────────────┐                                                 │
+│  │Create Course│                                                 │
+│  │  + Lessons  │                                                 │
+│  │  + Homework │──────────────────────────┐                     │
+│  └──────┬──────┘                          │                     │
+│         │                                 │                     │
+│         ▼                                 │                     │
+│  ┌─────────────┐                          │                     │
+│  │Create Class │                          │                     │
+│  │(accessCode) │                          │                     │
+│  └──────┬──────┘                          │                     │
+│         │                                 │                     │
+│         ▼                                 ▼                     │
+│  ┌─────────────┐    Share Link     ┌─────────────┐             │
+│  │   Unlock    │ ─────────────────►│  Open Link  │             │
+│  │   Lesson    │    or QR Code     │  (Student)  │             │
+│  └──────┬──────┘                   └──────┬──────┘             │
+│         │                                 │                     │
+│         │                                 ▼                     │
+│         │                          ┌─────────────┐             │
+│         │                          │View Lesson  │             │
+│         │                          │  Content    │             │
+│         │                          └──────┬──────┘             │
+│         │                                 │                     │
+│         │                                 ▼                     │
+│         │                          ┌─────────────┐             │
+│         │                          │ Do Homework │             │
+│         │                          │(Voice+Text) │             │
+│         │                          └──────┬──────┘             │
+│         │                                 │                     │
+│         │                                 ▼                     │
+│         │         MongoDB          ┌─────────────┐             │
+│         │    ◄────────────────────│  Submit     │             │
+│         │    (Voice Records)       │ (with name) │             │
+│         ▼                          └─────────────┘             │
+│  ┌─────────────┐                                                │
+│  │   Review    │                                                │
+│  │ Submissions │                                                │
+│  │(Play Audio) │                                                │
+│  └─────────────┘                                                │
+│                                                                  │
+└─────────────────────────────────────────────────────────────────┘
+
+
+6. AI & Voice Services
+6.1 Service Comparison
+Speech-to-Text (STT) Options
+Service	Free Tier	Accuracy	English Support	Recommendation
+Web Speech API	✅ Unlimited FREE	⭐⭐⭐ Good	✅ Yes	🧪 Best for Testing
+OpenAI Whisper API	❌ $0. 006/min	⭐⭐⭐⭐⭐ Excellent	✅ Excellent	🏆 Best for Production
+Google Speech-to-Text	✅ 60 mins/month free	⭐⭐⭐⭐⭐ Excellent	✅ Excellent	🥈 Good alternative
+Azure Speech	✅ 5 hours/month free	⭐⭐⭐⭐ Very Good	✅ Yes	🥉 Good alternative
+Text-to-Speech (TTS) Options
+Service	Free Tier	Quality	English Voices	Recommendation
+Web Speech API	✅ Unlimited FREE	⭐⭐ Basic	✅ Yes	🧪 Best for Testing
+OpenAI TTS	❌ $0.015/1K chars	⭐⭐⭐⭐⭐ Very Natural	✅ Excellent	🏆 Best for Production
+Google TTS	✅ 4M chars/month free	⭐⭐⭐⭐ Good	✅ Excellent	🥈 Good free option
+ElevenLabs	✅ 10K chars/month free	⭐⭐⭐⭐⭐ Most Natural	✅ Excellent	Best voice quality
+Text Matching Options
+Approach	Free?	Accuracy	Recommendation
+Custom Algorithm	✅ FREE	⭐⭐⭐ Good	🧪 Best for Testing
+OpenAI GPT API	❌ ~$0.002/check	⭐⭐⭐⭐⭐ Excellent	🏆 Best for Production
+Fuzzy. js / string-similarity	✅ FREE	⭐⭐⭐ Good	Good for MVP
+6.2 Recommended Strategy
+Testing Phase (FREE)
+Code
+┌─────────────────────────────────────────────────────────────────┐
+│                    FREE TESTING STACK                            │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                  │
+│  Speech-to-Text:     Web Speech API (Browser built-in)           │
+│                     - FREE unlimited                             │
+│                     - Good accuracy for English                  │
+│                     - Works on Chrome, Edge, Safari              │
+│                                                                  │
+│  Text-to-Speech:    Web Speech API (Browser built-in)           │
+│                     - FREE unlimited                             │
+│                     - Basic but functional voices                │
+│                                                                  │
+│  Text Matching:     Custom JavaScript algorithm                  │
+│                     - FREE                                       │
+│                     - Normalize + fuzzy string matching          │
+│                                                                  │
+│  Total Cost:        $0/month                                     │
+│                                                                  │
+└─────────────────────────────────────────────────────────────────┘
+Production Phase (PAID)
+Code
+┌─────────────────────────────────────────────────────────────────┐
+│                  PRODUCTION STACK (Recommended)                  │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                  │
+│  Speech-to-Text:    OpenAI Whisper API                          │
+│                     - $0.006/minute                              │
+│                     - Best accuracy                              │
+│                     - Handles accents well                       │
+│                                                                  │
+│  Text-to-Speech:    OpenAI TTS                                  │
+│                     - $0.015/1K characters                       │
+│                     - Natural sounding                           │
+│                     - Multiple voice options                     │
+│                                                                  │
+│  Text Matching:     OpenAI GPT-4o-mini                          │
+│                     - ~$0.001/comparison                         │
+│                     - Semantic understanding                     │
+│                     - Handles variations intelligently           │
+│                                                                  │
+│  Estimated Cost:    ~$5-20/month (100-500 students)             │
+│                                                                  │
+└─────────────────────────────────────────────────────────────────┘
+
+
+
+7. Technology Stack
+7.1 Stack Overview
+Code
+┌─────────────────────────────────────────────────────────────────┐
+│                    TECHNOLOGY STACK                              │
+├───────────────────────���─────────────────────────────────────────┤
+│                                                                  │
+│  FRONTEND                                                        │
+│  ├── Framework:       Next.js 14+ (App Router)                   │
+│  ├── UI Library:     React 18+                                  │
+│  ├── Styling:        Tailwind CSS                               │
+│  ├── Components:     shadcn/ui                                  │
+│  ├── Icons:          Lucide React                               │
+│  └── Forms:          React Hook Form + Zod                      │
+│                                                                  │
+│  BACKEND                                                         │
+│  ├── API:             Next.js API Routes (App Router)            │
+│  ├── Auth:           NextAuth.js v5 (Auth. js)                   │
+│  ├── Database:       MongoDB Atlas (Free M0)                    │
+│  ├── ODM:            Mongoose                                   │
+│  └── Storage:        MongoDB Binary/GridFS                      │
+│                                                                  │
+│  AI/VOICE (Testing)                                              │
+│  ├── STT:            Web Speech API (FREE)                      │
+│  ├── TTS:            Web Speech API (FREE)                      │
+│  └── Text Match:     Custom Algorithm (FREE)                    │
+│                                                                  │
+│  DEPLOYMENT                                                      │
+│  └── Hosting:        Vercel (Free tier)                         │
+│                                                                  │
+│  TOTAL COST:          $0/month  💰                               │
+│                                                                  │
+└─────────────────────────────────────────────────────────────────┘
+
+
+8. Project Structure
+Code
+english-learning-app/
+├── src/
+│   ├── app/
+│   │   ├── (auth)/
+│   │   │   ├── login/
+│   │   │   │   └── page.tsx
+│   │   │   └── layout.tsx
+│   │   ├── (dashboard)/
+│   │   │   ├── admin/
+│   │   │   │   ├── users/
+│   │   │   │   │   └── page. tsx
+│   │   │   │   └── page.tsx
+│   │   │   ├── teacher/
+│   │   │   │   ├── courses/
+│   │   │   │   │   ├── [courseId]/
+│   │   │   │   │   │   ├── lessons/
+│   │   │   │   │   │   │   └── [lessonId]/
+│   │   │   │   │   │   │       └── page.tsx
+│   │   │   │   │   │   └── page.tsx
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── classes/
+│   │   │   │   │   ├── [classId]/
+│   │   │   │   │   │   ├── submissions/
+│   │   │   │   │   │   │   └── page.tsx
+│   │   │   │   │   │   └── page.tsx
+│   │   │   │   │   └── page.tsx
+│   │   │   │   └── page.tsx
+│   │   │   ├── assistant/
+│   │   │   │   └── page.tsx
+│   │   │   └── layout.tsx
+│   │   ├── (public)/
+│   │   │   └── practice/
+│   │   │       └── [accessCode]/
+│   │   │           ├── lesson/
+│   │   │           │   └── [lessonId]/
+│   │   │           │       └── page.tsx
+│   │   │           └── homework/
+│   │   │               └── [homeworkId]/
+│   │   │                   └── page.tsx
+│   │   ├── api/
+│   │   │   ├── auth/
+│   │   │   │   └── [... nextauth]/
+│   │   │   │       └── route.ts
+│   │   │   ├── courses/
+│   │   │   │   ├── [courseId]/
+│   │   │   │   │   └── route.ts
+│   │   │   │   └── route.ts
+│   │   │   ├── lessons/
+│   │   │   │   ├── [lessonId]/
+│   │   │   │   │   └── route.ts
+│   │   │   │   └── route.ts
+│   │   │   ├── homework/
+│   │   │   │   ├── [homeworkId]/
+│   │   │   │   │   └── route.ts
+│   │   │   │   └── route.ts
+│   │   │   ├── classes/
+│   │   │   │   ├── [classId]/
+│   │   │   │   │   ├── unlock/
+│   │   │   │   │   │   └── route.ts
+│   │   │   │   │   └── route.ts
+│   │   │   │   └── route.ts
+│   │   │   ├── submissions/
+│   │   │   │   └── route.ts
+│   │   │   └── audio/
+│   │   │       ├── upload/
+│   │   │       │   └── route.ts
+│   │   │       └── [submissionId]/
+│   │   │           └── [recordId]/
+│   │   │               └── route.ts
+│   │   ├── globals.css
+│   │   ├── layout.tsx
+│   │   └── page.tsx
+│   ├── components/
+│   │   ├── ui/                    # shadcn/ui components
+│   │   │   ├── button.tsx
+│   │   │   ├── card.tsx
+│   │   │   ├── dialog.tsx
+│   │   │   ├── input.tsx
+│   │   │   ├── label.tsx
+│   │   │   ├── textarea.tsx
+│   │   │   ├── select.tsx
+│   │   │   ├── tabs.tsx
+│   │   │   ├── toast.tsx
+│   │   │   ├── toaster.tsx
+│   │   │   └── progress.tsx
+│   │   ├── audio/
+│   │   │   ├── microphone-button.tsx
+│   │   │   ├── audio-player.tsx
+│   │   │   ├── voice-recorder.tsx
+│   │   │   └── permission-modal.tsx
+│   │   ├── conversation/
+│   │   │   ├── chat-bubble.tsx
+│   │   │   ├── conversation-view.tsx
+│   │   │   ├── script-progress.tsx
+│   │   │   └── task-card.tsx
+│   │   ├── forms/
+│   │   │   ├── course-form.tsx
+│   │   │   ├── lesson-form.tsx
+│   │   │   ├── homework-form.tsx
+│   │   │   ├── script-builder.tsx
+│   │   │   └── student-name-form.tsx
+│   │   ├── layout/
+│   │   │   ├── navbar.tsx
+│   │   │   ├── sidebar.tsx
+│   │   │   └── mobile-nav.tsx
+│   │   └── shared/
+│   │       ├── qr-code.tsx
+│   │       ├── copy-link-button.tsx
+│   │       └── loading-spinner.tsx
+│   ├── lib/
+│   │   ├── db/
+│   │   │   ├── mongodb.ts
+│   │   │   └── models/
+│   │   │       ├── user.model.ts
+│   │   │       ├── course.model.ts
+│   │   │       ├── lesson.model.ts
+│   │   │       ├── homework.model.ts
+│   │   │       ├── class.model.ts
+│   │   │       └── submission.model.ts
+│   │   ├── auth/
+│   │   │   ├── auth.config.ts
+│   │   │   └── auth.ts
+│   │   ├── ai/
+│   │   │   ├── web-speech-stt.ts
+│   │   │   ├── web-speech-tts.ts
+│   │   │   ├── text-matching.ts
+│   │   │   └── openai-services. ts
+│   │   ├── utils/
+│   │   │   ├── cn. ts
+│   │   │   ├── format-date.ts
+│   │   │   └── generate-code.ts
+│   │   └── validations/
+│   │       ├── course. schema.ts
+│   │       ├── lesson.schema.ts
+│   │       ├── homework.schema.ts
+│   │       └── submission.schema.ts
+│   ├── hooks/
+│   │   ├── use-audio-recorder.ts
+│   │   ├── use-microphone-permission.ts
+│   │   ├── use-conversation. ts
+│   │   └── use-text-to-speech.ts
+│   ├── constants/
+│   │   └── vi.ts
+│   └── types/
+│       ├── index.ts
+│       └── next-auth.d.ts
+├── public/
+│   └── images/
+├── scripts/
+│   └── seed. ts
+├── . env. local
+├── .env.example
+├── next.config.js
+├── tailwind.config.ts
+├── tsconfig.json
+├── components.json
+└── package.json

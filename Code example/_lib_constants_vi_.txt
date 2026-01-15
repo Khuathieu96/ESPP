@@ -1,0 +1,139 @@
+// Vietnamese text constants for the application
+export const VI = {
+  // Common
+  common: {
+    loading: 'Đang tải...',
+    error: 'Có lỗi xảy ra',
+    save: 'Lưu',
+    cancel: 'Hủy',
+    submit: 'Nộp bài',
+    next: 'Tiếp theo',
+    previous: 'Quay lại',
+    retry: 'Thử lại',
+    skip: 'Bỏ qua',
+    close: 'Đóng',
+  },
+
+  // Auth
+  auth: {
+    login: 'Đăng nhập',
+    logout: 'Đăng xuất',
+    email: 'Email',
+    password: 'Mật khẩu',
+    forgotPassword: 'Quên mật khẩu? ',
+    loginError: 'Email hoặc mật khẩu không đúng',
+  },
+
+  // Roles
+  roles: {
+    administrator: 'Quản trị viên',
+    teacher: 'Giáo viên',
+    teachingAssistant: 'Trợ giảng',
+    student: 'Học sinh',
+  },
+
+  // Course Management
+  course: {
+    title: 'Khóa học',
+    courses: 'Danh sách khóa học',
+    createCourse: 'Tạo khóa học mới',
+    editCourse:  'Chỉnh sửa khóa học',
+    deleteCourse: 'Xóa khóa học',
+    courseName: 'Tên khóa học',
+    courseDescription: 'Mô tả khóa học',
+  },
+
+  // Lesson
+  lesson: {
+    title:  'Bài học',
+    lessons: 'Danh sách bài học',
+    createLesson: 'Tạo bài học mới',
+    lessonContent: 'Nội dung bài học',
+    lessonSummary: 'Tóm tắt bài giảng',
+    unlock: 'Mở khóa bài học',
+    locked: 'Bài học đã khóa',
+    unlocked: 'Bài học đã mở',
+  },
+
+  // Homework
+  homework: {
+    title: 'Bài tập',
+    startHomework: 'Bắt đầu làm bài',
+    submitHomework: 'Nộp bài tập',
+    task: 'Bài tập',
+    taskOf: 'Bài tập {current} / {total}',
+    conversation: 'Hội thoại',
+  },
+
+  // Voice/Recording
+  voice: {
+    startRecording: 'Nhấn để nói',
+    stopRecording: 'Dừng ghi âm',
+    listening: 'Đang nghe...',
+    processing: 'Đang xử lý...',
+    microphoneRequired: 'Cần quyền truy cập microphone',
+    microphoneBlocked: 'Microphone bị chặn.  Vui lòng cho phép trong cài đặt trình duyệt.',
+    allowMicrophone: 'Cho phép microphone',
+    microphoneInstructions: 'Để làm bài tập nói, vui lòng cho phép truy cập microphone của bạn.',
+  },
+
+  // Conversation/Practice
+  conversation: {
+    botSays: 'Bot nói:',
+    yourTurn: 'Đến lượt bạn',
+    tryAgain: 'Hãy thử lại',
+    goodJob: 'Tốt lắm!  🎉',
+    almostThere: 'Gần đúng rồi!  Thử lại nhé.',
+    hint: 'Gợi ý:  Hãy nói "{text}"',
+    attemptsLeft: 'Còn {count} lần thử',
+    skipping: 'Chuyển sang câu tiếp theo.. .',
+    matchRate: 'Độ chính xác: {rate}%',
+    passed: 'Đạt ✓',
+    failed: 'Chưa đạt',
+  },
+
+  // Submission
+  submission: {
+    enterName: 'Nhập tên của bạn',
+    namePlaceholder: 'Họ và tên',
+    nameRequired: 'Vui lòng nhập tên',
+    submitting: 'Đang nộp bài...',
+    submitSuccess: 'Nộp bài thành công!  🎉',
+    submitError: 'Nộp bài thất bại.  Vui lòng thử lại.',
+    alreadySubmitted: 'Bạn đã nộp bài này rồi.  Nộp lại sẽ ghi đè bài cũ.',
+    confirmResubmit: 'Bạn có muốn nộp lại không?',
+  },
+
+  // Class
+  class: {
+    title:  'Lớp học',
+    classes: 'Danh sách lớp',
+    createClass: 'Tạo lớp mới',
+    className: 'Tên lớp',
+    accessCode: 'Mã truy cập',
+    shareLink: 'Chia sẻ link',
+    shareQR: 'Chia sẻ mã QR',
+    copyLink: 'Sao chép link',
+    linkCopied: 'Đã sao chép! ',
+  },
+
+  // Teacher Dashboard
+  teacher: {
+    dashboard: 'Bảng điều khiển',
+    submissions: 'Bài nộp của học sinh',
+    reviewSubmission: 'Xem bài nộp',
+    studentName: 'Tên học sinh',
+    submittedAt: 'Thời gian nộp',
+    playRecording: 'Nghe ghi âm',
+    noSubmissions: 'Chưa có bài nộp',
+  },
+
+  // Errors
+  errors: {
+    networkError: 'Lỗi kết nối.  Vui lòng kiểm tra internet.',
+    serverError: 'Lỗi máy chủ.  Vui lòng thử lại sau.',
+    notFound: 'Không tìm thấy',
+    unauthorized: 'Bạn không có quyền truy cập',
+    lessonLocked: 'Bài học chưa được mở khóa',
+  },
+};

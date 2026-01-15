@@ -1,0 +1,111 @@
+🤖 AI & Voice Services Comparison
+Speech-to-Text (STT) - Converting Student Voice to Text
+Service	Free Tier	Accuracy	Vietnamese Support	Best For	Recommendation
+Web Speech API	✅ Unlimited FREE	⭐⭐⭐ Good	✅ Yes	Testing/MVP	🧪 Best for Testing
+OpenAI Whisper API	❌ $0.006/min	⭐⭐⭐⭐⭐ Excellent	✅ Excellent	Production	🏆 Best for Production
+Google Speech-to-Text	✅ 60 mins/month free	⭐⭐⭐⭐⭐ Excellent	✅ Excellent	Production	🥈 Good alternative
+Azure Speech	✅ 5 hours/month free	⭐⭐⭐⭐ Very Good	✅ Yes	Production	🥉 Good alternative
+Deepgram	✅ $200 credit free	⭐⭐⭐⭐ Very Good	✅ Yes	Production	Good for startups
+Text-to-Speech (TTS) - Bot Speaking to Student
+Service	Free Tier	Quality	English Voices	Best For	Recommendation
+Web Speech API	✅ Unlimited FREE	⭐⭐ Basic	✅ Yes	Testing/MVP	🧪 Best for Testing
+OpenAI TTS	❌ $0.015/1K chars	⭐⭐⭐⭐⭐ Very Natural	✅ Excellent	Production	🏆 Best for Production
+Google TTS	✅ 4M chars/month free	⭐⭐⭐⭐ Good	✅ Excellent	Production	🥈 Good free option
+ElevenLabs	✅ 10K chars/month free	⭐⭐⭐⭐⭐ Most Natural	✅ Excellent	Production	Best voice quality
+Azure TTS	✅ 5M chars/month free	⭐⭐⭐⭐ Good	✅ Excellent	Production	Good free tier
+Text Matching/Comparison (Verify Student Answers)
+Approach	Free?	Accuracy	Best For	Recommendation
+Custom Algorithm (Levenshtein + normalization)	✅ FREE	⭐⭐⭐ Good	Testing/MVP	🧪 Best for Testing
+OpenAI GPT API	❌ ~$0.002/check	⭐⭐⭐⭐⭐ Excellent	Production	🏆 Best for Production
+Fuzzy. js / string-similarity	✅ FREE	⭐⭐⭐ Good	Simple matching	Good for MVP
+🎯 Recommended Strategy
+For Testing/Development (FREE)
+Code
+┌─────────────────────────────────────────────────────────────────┐
+│                    FREE TESTING STACK                            │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                  │
+│  Speech-to-Text:     Web Speech API (Browser built-in)           │
+│                     - FREE unlimited                             │
+│                     - Good accuracy for English                  │
+│                     - Works on Chrome, Edge, Safari              │
+│                                                                  │
+│  Text-to-Speech:    Web Speech API (Browser built-in)           │
+│                     - FREE unlimited                             │
+│                     - Basic but functional voices                │
+│                                                                  │
+│  Text Matching:     Custom JavaScript algorithm                  │
+│                     - FREE                                       │
+│                     - Normalize + fuzzy string matching          │
+│                                                                  │
+│  Total Cost:        $0/month                                     │
+│                                                                  │
+└─────────────────────────────────────────────────────────────────┘
+For Production (PAID - Best Quality)
+Code
+┌─────────────────────────────────────────────────────────────────┐
+│                  PRODUCTION STACK (Recommended)                  │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                  │
+│  Speech-to-Text:    OpenAI Whisper API                          │
+│                     - $0.006/minute                              │
+│                     - Best accuracy                              │
+│                     - Handles accents well                       │
+│                                                                  │
+│  Text-to-Speech:    OpenAI TTS                                  │
+│                     - $0.015/1K characters                       │
+│                     - Natural sounding                           │
+│                     - Multiple voice options                     │
+│                                                                  │
+│  Text Matching:     OpenAI GPT-4o-mini                          │
+│                     - ~$0.001/comparison                         │
+│                     - Semantic understanding                     │
+│                     - Handles variations intelligently           │
+│                                                                  │
+│  Estimated Cost:    ~$5-20/month (100-500 students)             │
+│                                                                  │
+└─────────────────────────────────────────────────────────────────┘
+Hybrid Approach (RECOMMENDED for Your Case)
+Code
+┌─────────────────────────────────────────────────────────────────┐
+│                    HYBRID APPROACH (Best Value)                  │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                  │
+│  Speech-to-Text:    Google Speech-to-Text                       │
+│                     - 60 mins FREE/month                         │
+│                     - Then $0.006/min                            │
+│                     - Excellent accuracy                         │
+│                                                                  │
+│  Text-to-Speech:    Google TTS or Azure TTS                     │
+│                     - 4-5M chars FREE/month                      │
+│                     - Good quality voices                        │
+│                                                                  │
+│  Text Matching:      Custom algorithm + GPT fallback             │
+│                     - Try custom first (FREE)                    │
+│                     - Use GPT for edge cases                     │
+│                                                                  │
+│  Estimated Cost:    $0-10/month for small scale                 │
+│                                                                  │
+└─────────────────────────────────────────────────────────────────┘
+
+💰 Cost Estimation
+Scenario: 100 Students, 10 Homework/month, 5 Tasks each
+Service	Free Option	Paid Option (Production)
+STT	Web Speech API: $0	Whisper: ~$3/month
+TTS	Web Speech API: $0	OpenAI TTS: ~$5/month
+Text Match	Custom: $0	GPT-4o-mini: ~$2/month
+Hosting	Vercel Free: $0	Vercel Pro: $20/month
+Database	Supabase Free: $0	Supabase: $25/month
+Storage	Supabase Free: $0	~$5/month
+TOTAL	$0/month	~$60/month
+✅ Final Recommendations
+Start With (Testing Phase):
+Web Speech API for both STT and TTS - completely FREE
+Custom text matching algorithm
+Supabase free tier for database + storage
+Vercel free tier for hosting
+Upgrade To (Production Phase):
+OpenAI Whisper for accurate STT
+OpenAI TTS or Google TTS for natural voices
+GPT-4o-mini for smart text matching
+Paid tiers as needed based on usage

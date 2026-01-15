@@ -1,0 +1,293 @@
+MongoDB Atlas Free Tier Analysis
+Storage Calculation
+Code
+┌─────────────────────────────────────────────────────────────────┐
+│                    STORAGE CALCULATION                           │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                  │
+│  Audio File Specs:                                               │
+│  ├── Format: WebM/Opus (compressed) or MP3                      │
+│  ├── Duration: ~1 minute per file                               │
+│  ├── Bitrate: 32-64 kbps (speech is fine at low bitrate)       │
+│  └── Size: ~250KB - 500KB per 1-minute file                    │
+│                                                                  │
+│  Daily Usage:                                                    │
+│  ├── Files per day: 50                                          │
+│  ├── Size per file: ~400KB (average)                           │
+│  └── Daily storage: 50 × 400KB = 20MB/day                      │
+│                                                                  │
+│  7-Day Testing:                                                   │
+│  └── Total:  20MB × 7 = 140MB                                   │
+│                                                                  │
+│  MongoDB Atlas Free Tier:                                         │
+│  └── Storage limit: 512MB ✅                                    │
+│                                                                  │
+│  Result: 140MB << 512MB  ✅ PLENTY OF SPACE!                    │
+│                                                                  │
+└─────────────────────────────────────────────────────────────────┘
+MongoDB Atlas Free Tier Limits
+Resource	Free Tier (M0)	Your Usage	Status
+Storage	512 MB	~140 MB (7 days)	✅ OK
+RAM	Shared	Sufficient	✅ OK
+Connections	500	~10-50	✅ OK
+Document Size	16 MB max	~400KB per audio	✅ OK
+Network	10GB/week	~1-2GB	✅ OK
+⚠️ Note: MongoDB stores files using GridFS when files exceed 16MB, but your audio files (~400KB) can be stored directly as Binary (BinData) in documents.
+
+🛠️ Final Technology Stack
+Code
+┌─────────────────────────────────────────────────────────────────┐
+│                    TECHNOLOGY STACK                              │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                  │
+│  FRONTEND                                                        │
+│  ├── Framework:       Next.js 14+ (App Router)                   │
+│  ├── UI Library:     React 18+                                  │
+│  ├── Styling:        Tailwind CSS                               │
+│  ├── Components:     shadcn/ui                                  │
+│  ├── Icons:          Lucide React                               │
+│  └── Forms:          React Hook Form + Zod                      │
+│                                                                  │
+│  BACKEND                                                         │
+│  ├── API:             Next.js API Routes (App Router)            │
+│  ├── Auth:           NextAuth.js v5 (Auth. js)                   │
+│  ├── Database:       MongoDB Atlas (Free M0)                    │
+│  ├── ODM:            Mongoose                                   │
+│  └── Storage:        MongoDB Binary/GridFS                      │
+│                                                                  │
+│  AI/VOICE (Testing)                                              │
+│  ├── STT:            Web Speech API (FREE)                      │
+│  ├── TTS:            Web Speech API (FREE)                      │
+│  └── Text Match:     Custom Algorithm (FREE)                    │
+│                                                                  │
+│  DEPLOYMENT                                                      │
+│  └── Hosting:        Vercel (Free tier)                         │
+│                                                                  │
+│  TOTAL COST:          $0/month  💰                               │
+│                                                                  │
+└─────────────────────────────────────────────────────────────────┘
+📁 Updated Project Structure
+Code
+english-learning-app/
+├── src/
+│   ├── app/
+│   │   ├── (auth)/
+│   │   │   ├── login/
+│   │   │   │   └── page.tsx
+│   │   │   └── layout.tsx
+│   │   ├── (dashboard)/
+│   │   │   ├── admin/
+│   │   │   │   ├── users/
+│   │   │   │   └── page.tsx
+│   │   │   ├── teacher/
+│   │   │   │   ├── courses/
+│   │   │   │   │   ├── [courseId]/
+│   │   │   │   │   │   ├── lessons/
+│   │   │   │   │   │   │   └── [lessonId]/
+│   │   │   │   │   │   │       └── page.tsx
+│   │   │   │   │   │   └── page.tsx
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── classes/
+│   │   │   │   │   ├── [classId]/
+│   │   │   │   │   │   ├── submissions/
+│   │   │   │   │   │   │   └── page.tsx
+│   │   │   │   │   │   └── page.tsx
+│   │   │   │   │   └── page.tsx
+│   │   │   │   └── page.tsx
+│   │   │   ├── assistant/
+│   │   │   │   └── page.tsx
+│   │   │   └── layout.tsx
+│   │   ├── (public)/
+│   │   │   └── practice/
+│   │   │       └── [accessCode]/
+│   │   │           ├── lesson/
+│   │   │           │   └── [lessonId]/
+│   │   │           │       └── page.tsx
+│   │   │           └── homework/
+│   │   │               └── [homeworkId]/
+│   │   │                   └── page.tsx
+│   │   ├── api/
+│   │   │   ├── auth/
+│   │   │   │   └── [... nextauth]/
+│   │   │   │       └── route.ts
+│   │   │   ├── courses/
+│   │   │   │   ├── [courseId]/
+│   │   │   │   │   └── route.ts
+│   │   │   │   └── route.ts
+│   │   │   ├── lessons/
+│   │   │   │   └── route.ts
+│   │   │   ├── homework/
+│   │   │   │   └── route.ts
+│   │   │   ├── classes/
+│   │   │   │   ├── [classId]/
+│   │   │   │   │   ├── unlock/
+│   │   │   │   │   │   └── route.ts
+│   │   │   │   │   └── route.ts
+│   │   │   │   └── route.ts
+│   │   │   ├── submissions/
+│   │   │   │   └── route.ts
+│   │   │   └── audio/
+│   │   │       ├── upload/
+│   │   │       │   └── route.ts
+│   │   │       └── [audioId]/
+│   │   │           └── route.ts
+│   │   ├── globals.css
+│   │   ├── layout.tsx
+│   │   └── page.tsx
+│   ├── components/
+│   │   ├── ui/                    # shadcn/ui components
+│   │   │   ├── button.tsx
+│   │   │   ├── card.tsx
+│   │   │   ├── dialog.tsx
+│   │   │   ├── input.tsx
+│   │   │   └── ... 
+│   │   ├── audio/
+│   │   │   ├── microphone-button.tsx
+│   │   │   ├── audio-player.tsx
+│   │   │   ├── voice-recorder.tsx
+│   │   │   └── permission-modal.tsx
+│   │   ├── conversation/
+│   │   │   ├── chat-bubble.tsx
+│   │   │   ├── conversation-view.tsx
+│   │   │   ├── script-progress.tsx
+│   │   │   └── task-card.tsx
+│   │   ├── forms/
+│   │   │   ├── course-form.tsx
+│   │   │   ├── lesson-form.tsx
+│   │   │   ├── homework-form.tsx
+│   │   │   ├── script-builder.tsx
+│   │   │   └── student-name-form.tsx
+│   │   ├── layout/
+│   │   │   ├── navbar.tsx
+│   │   │   ├── sidebar.tsx
+│   │   │   └── mobile-nav.tsx
+│   │   └── shared/
+│   │       ├── qr-code.tsx
+│   │       ├── copy-link-button.tsx
+│   │       └── loading-spinner.tsx
+│   ├── lib/
+│   │   ├── db/
+│   │   │   ├── mongodb.ts          # MongoDB connection
+│   │   │   └── models/
+│   │   │       ├── user.model.ts
+│   │   │       ├── course.model. ts
+│   │   │       ├── lesson.model.ts
+│   │   │       ├── homework.model.ts
+│   │   │       ├── task.model.ts
+│   │   │       ├── class.model.ts
+│   │   │       ├── submission. model.ts
+│   │   │       └── audio.model. ts
+│   │   ├── auth/
+│   │   │   ├── auth.config.ts
+│   │   │   └── auth.ts
+│   │   ├── ai/
+│   │   │   ├── speech-to-text.ts
+│   │   │   ├── text-to-speech.ts
+│   │   │   └── text-matching.ts
+│   │   ├── utils/
+│   │   │   ├── cn. ts               # classnames utility
+│   │   │   ├── format-date.ts
+│   │   │   └── generate-code.ts
+│   │   └── validations/
+│   │       ├── course. schema.ts
+│   │       ├── lesson.schema.ts
+│   │       └── submission.schema.ts
+│   ├── hooks/
+│   │   ├── use-audio-recorder.ts
+│   │   ├── use-microphone-permission.ts
+│   │   ├── use-conversation. ts
+│   │   └── use-text-to-speech.ts
+│   ├── constants/
+│   │   └── vi.ts                   # Vietnamese translations
+│   └── types/
+│       └── index.ts
+├── public/
+│   └── images/
+├── .env. local
+├── .env.example
+├── next.config.js
+├── tailwind.config.ts
+├── tsconfig.json
+├── components.json              # shadcn/ui config
+└── package.json
+
+
+
+
+ Data Flow Diagram
+Code
+┌─────────────────────────────────────────────────────────────────┐
+│                    COMPLETE DATA FLOW                            │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                  │
+│  TEACHER SIDE                         STUDENT SIDE               │
+│  ────────────                         ────────────               │
+│                                                                  │
+│  ┌─────────────┐                                                 │
+│  │   Login     │                                                 │
+│  │ (NextAuth)  │                                                 │
+│  └──────┬──────┘                                                 │
+│         │                                                        │
+│         ▼                                                        │
+│  ┌─────────────┐                                                 │
+│  │Create Course│                                                 │
+│  │  + Lessons  │                                                 │
+│  │  + Homework │──────────────────────────┐                     │
+│  └──────┬──────┘                          │                     │
+│         │                                 │                     │
+│         ▼                                 │                     │
+│  ┌─────────────┐                          │                     │
+│  │Create Class │                          │                     │
+│  │(accessCode) │                          │                     │
+│  └──────┬──────┘                          │                     │
+│         │                                 │                     │
+│         ▼                                 ▼                     │
+│  ┌─────────────┐    Share Link     ┌─────────────┐             │
+│  │   Unlock    │ ─────────────────►│  Open Link  │             │
+│  │   Lesson    │    or QR Code     │  (Student)  │             │
+│  └──────┬──────┘                   └──────┬──────┘             │
+│         │                                 │                     │
+│         │                                 ▼                     │
+│         │                          ┌─────────────┐             │
+│         │                          │View Lesson  │             │
+│         │                          │  Content    │             │
+│         │                          └──────┬──────┘             │
+│         │                                 │                     │
+│         │                                 ▼                     │
+│         │                          ┌─────────────┐             │
+│         │                          │ Do Homework │             │
+│         │                          │(Voice+Text) │             │
+│         │                          └──────┬──────┘             │
+│         │                                 │                     │
+│         │                                 ▼                     │
+│         │         MongoDB          ┌─────────────┐             │
+│         │    ◄────────────────────│  Submit     │             │
+│         │    (Voice Records)       │ (with name) │             │
+│         ▼                          └─────────────┘             │
+│  ┌─────────────┐                                                │
+│  │   Review    │                                                │
+│  │ Submissions │                                                │
+│  │(Play Audio) │                                                │
+│  └─────────────┘                                                │
+│                                                                  │
+└─────────────────────────────────────────────────────────────────┘
+
+
+
+✅ Summary
+Component	Technology	Cost
+Frontend	Next.js + React + Tailwind + shadcn/ui	Free
+Backend	Next.js API Routes	Free
+Auth	NextAuth.js v5	Free
+Database	MongoDB Atlas (M0 Free)	Free
+Audio Storage	MongoDB Binary (in document)	Free
+STT	Web Speech API	Free
+TTS	Web Speech API	Free
+Text Match	Custom Algorithm	Free
+Hosting	Vercel	Free
+TOTAL		$0/month 🎉
+
+
+process.env.JIRA_BASE_URL=https://hieulinhapps.atlassian.net/
+process.env.JIRA_EMAIL=hieulinh.apps@gmail.com
+process.env.JIRA_API_TOKEN=ATATT3xFfGF0OIM_yErD1FTSC2li2kKGc92Vx1hPYImHUPpORXk43xAF-avIexTB1QMY3c_rs3oOkLtnoka9oGVLktKAtVWm6oy71ZM9BwD15YY5qFA05k-HQxUMP6HOJcv4QAtO5hHtXbs9b24gQlalnrW-xwrsSyaR34R3CQCxfmAznmqztio=6ACF22C5
